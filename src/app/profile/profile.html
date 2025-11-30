@@ -1,0 +1,69 @@
+<app-header/>
+<div class="container ">
+    <div style="height: 200px;" class="bg-success row"></div>
+    <div>
+        <img width="200px" height="200px" style="border-radius: 50%; margin-top: -100px;" class="border p-2 ms-5" [src]="profile()" alt="profile">
+    </div>
+    <div class="m-5">
+        <h3 >Welcome {{username.split(" ")[0]}} 
+            <button class="btn"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample"><i class="fa-solid fa-edit text-primary"></i></button>
+        </h3>
+        <p style="text-align: justify;">welcome to my corner of the recipe world!
+I love exploring new flavors, experimenting in the kitchen, and sharing dishes that anyone can cook and enjoy.
+
+Cooking for me is more than just food — it’s about memories, creativity, and happiness. Whether it’s a quick snack, a traditional family recipe, or something adventurous and new, I enjoy trying it all.
+        Sequi cum laboriosam sint consequatur modi doloribus perferendis incidunt quasi dolores odio illo cumque magni nostrum iste, possimus animi eaque illum quam repellat enim voluptatibus explicabo quod facere? Laborum, necessitatibus! To collect, create, and share recipes that inspire others to cook with confidence — no matter their skill level. I never leave the kitchen without tasting the food at least twice! 😄</p>
+
+        <h2 class="my-5">Download Recipe List</h2>
+        <div class="row">
+           @for (item of downloadList; track $index) {
+             <div class="col-md-2">
+                <div class="p-3"> 
+                    <img  [src]="item.recipeImage"  alt="recipe" class="card-img-top img-fluid"  >
+                    <div class="card-body">
+                        <h5 class="card-title">{{item.recipeName}}</h5>
+                    </div>
+                </div>
+            </div>
+           }
+        </div>
+
+    </div>
+</div>
+<app-footer/>
+
+<!-- offcanvas -->
+ <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasExampleLabel">Profile Updation</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <!-- <p style="text-align: justify;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolores saepe earum soluta quidem voluptatem, rem magni eum provident repellendus </p> -->
+    <form  class="my-5 border rounded p-3">
+        <div class="text-center mb-3">
+            <input (change)="getFile($event)" type="file" id="profile" hidden>
+            <label for="profile">
+                <img width="100px" height="100px" style="border-radius: 50%;" [src]="profile()" alt="profile">
+                <span style="margin-top: 100px; margin-left: -50px;" class="btn  btn-primary"><i class="fa-solid fa-edit"></i></span>
+            </label>
+            
+        </div>
+        <div class="form-floating mb-3">
+        <input name="username" [(ngModel)]="username" type="text" class="form-control" id="floatingInput" placeholder="username">
+        <label for="floatingInput">Username</label>
+        </div>
+        <div class="form-floating mb-3">
+        <input name="password" [(ngModel)]="password" type="password" class="form-control" id="floatingPassword" placeholder="Password">
+        <label for="floatingPassword">New Password</label>
+        </div>
+        <div class="form-floating mb-3">
+        <input name="confirmPassword" [(ngModel)]="confirmPassword" type="password" class="form-control" id="floatingPassword1" placeholder="Password">
+        <label for="floatingPassword1">Confirm Password</label>
+        </div>
+        <div class="d-grid ">
+            <button (click)="editProfile()" class="btn btn-warning text-light">Update</button>
+        </div>
+    </form>
+  </div>
+</div>
